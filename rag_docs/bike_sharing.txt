@@ -1,0 +1,45 @@
+# CampusCycle - Bike Sharing Demand
+
+## Introduction
+
+Bike sharing is a transportation system that allows people to rent bicycles for short trips. Users can pick up bicycles from rental stations and return them at designated stations.
+
+## What is Bike Sharing Demand?
+
+Bike sharing demand refers to the number of bicycles rented by people during a specific period of time. It represents how many users rent bicycles for transportation or short trips. Bike sharing demand prediction means estimating the number of bicycle rentals based on factors such as time, temperature, weather, season, humidity, and working days.
+
+## Important Features
+
+- **datetime:** Date and time of the rental record.
+- **season:** Season of the year (Spring, Summer, Fall, Winter).
+- **holiday:** Indicates whether the day is a holiday (1) or not (0).
+- **workingday:** Indicates whether the day is a working day (1) or not (0).
+- **weather:** Weather conditions during the rental period.
+- **temp:** Actual temperature.
+- **atemp:** Feeling temperature.
+- **humidity:** Humidity level.
+- **windspeed:** Wind speed.
+- **casual:** Number of rentals by casual users.
+- **registered:** Number of rentals by registered users.
+- **count:** Total number of bicycle rentals. This is the target variable for prediction.
+
+## Factors Affecting Bike Sharing Demand
+
+1. **Time:** Rental demand can change throughout the day. Morning and evening commuting hours may have higher demand.
+2. **Weather:** Rainy or unpleasant weather may reduce bicycle rentals.
+3. **Temperature:** Comfortable temperatures may encourage people to rent bicycles.
+4. **Season:** Rental demand can vary across different seasons.
+5. **Working Days:** People may rent bicycles for daily commuting.
+6. **Holidays and Weekends:** Rental patterns may differ from normal working days.
+
+## Purpose of Demand Prediction
+
+Demand prediction estimates the number of bicycles that users may rent during a particular time period.
+
+It can help bike sharing services manage bicycle availability and plan their resources.
+
+## CampusCycle Project
+
+CampusCycle is a Smart Bicycle Demand Intelligence project. It uses the Bike Sharing Demand dataset to analyze rental patterns, understand factors affecting demand, and predict bicycle rentals using machine learning.
+
+The project also includes a question-answering assistant that retrieves relevant information from bicycle-sharing documentation and generates answers based on the retrieved context.
