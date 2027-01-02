@@ -17,7 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-model = joblib.load("../model.pkl")
+model = joblib.load("model.pkl")
 
 
 @app.get("/")
