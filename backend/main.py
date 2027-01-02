@@ -53,7 +53,7 @@ def predict(data: BikeData):
     }
 
 
-file_path = Path(__file__).resolve().parent.parent / "rag_docs" / "bike_sharing.txt"
+file_path = Path(__file__).resolve().parent / "rag_docs" / "bike_sharing.txt"
 
 with open(file_path, "r", encoding="utf-8") as file:
     document = file.read()
