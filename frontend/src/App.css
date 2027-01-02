@@ -346,3 +346,10 @@ header p {
   width: 100%;
   border-collapse: collapse;
 }
+#insights input[type="date"] {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  cursor: pointer;
+  color-scheme: light;
+}
