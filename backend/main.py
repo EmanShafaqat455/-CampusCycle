@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 import joblib
 import pandas as pd
@@ -72,10 +73,10 @@ vectorizer = TfidfVectorizer()
 chunk_vectors = vectorizer.fit_transform(chunks)
 
 print("Document vectors created successfully!")
-
 llm = ChatOllama(
     model="llama3.2:3b",
-    temperature=0
+    temperature=0,
+    base_url=os.getenv("OLLAMA_HOST")
 )
 
 
