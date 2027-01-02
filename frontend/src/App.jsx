@@ -9,7 +9,8 @@ import {
   CartesianGrid,
   XAxis,
   YAxis,
-  Tooltip
+   Tooltip,
+  
 } from 'recharts'
 import './App.css'
 
@@ -181,6 +182,13 @@ const askAssistant = () => {
     ...item,
     name: weatherNames[item.weather - 1] || `Weather ${item.weather}`
   }))
+  const getHeatColor = (value) => {
+  if (value < 50) return '#e8f5e9'
+  if (value < 150) return '#a5d6a7'
+  if (value < 300) return '#4caf50'
+  if (value < 450) return '#16845c'
+  return '#075e43'
+}
 
   return (
     <div className="app">
@@ -311,6 +319,45 @@ const askAssistant = () => {
   >
     Reset Filters
   </button>
+</div>
+<div className="chart-card" style={{ marginBottom: '25px', overflowX: 'auto' }}>
+  <h3>Bike Rental Demand Heatmap</h3>
+
+  <div style={{
+    display: 'grid',
+    gridTemplateColumns: `70px repeat(${heatmap.hours.length}, minmax(35px, 1fr))`,
+    gap: '4px',
+    marginTop: '20px',
+    minWidth: '900px'
+  }}>
+    <div></div>
+
+    {heatmap.hours.map(hour => (
+      <div key={hour} style={{ textAlign: 'center', fontSize: '11px' }}>
+        {hour}
+      </div>
+    ))}
+
+    {heatmap.values.map((dayValues, dayIndex) => (
+      <>
+        <div key={`day-${dayIndex}`} style={{ fontSize: '12px', fontWeight: 'bold' }}>
+          {dayNames[dayIndex]}
+        </div>
+
+        {dayValues.map((value, hourIndex) => (
+          <div
+            key={`${dayIndex}-${hourIndex}`}
+            title={`${dayNames[dayIndex]}, ${hourIndex}:00 — ${Math.round(value)} rentals`}
+            style={{
+              background: getHeatColor(value),
+              height: '30px',
+              borderRadius: '4px'
+            }}
+          ></div>
+        ))}
+      </>
+    ))}
+  </div>
 </div>
 
           <h2>Exploratory Data Analysis</h2>
