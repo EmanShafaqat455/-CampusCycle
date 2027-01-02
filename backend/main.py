@@ -108,7 +108,7 @@ def chat(data: ChatQuestion):
     response = llm.invoke(prompt)
 
     return {"answer": response.content}
-df = pd.read_csv("../train.csv")
+df = pd.read_csv("train.csv")
 df["datetime"] = pd.to_datetime(df["datetime"])
 df["hour"] = df["datetime"].dt.hour
 @app.get("/analytics")

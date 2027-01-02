@@ -3,5 +3,6 @@ uvicorn
 pandas
 numpy
 scikit-learn
+joblib
 langchain-ollama
 langchain-text-splitters
