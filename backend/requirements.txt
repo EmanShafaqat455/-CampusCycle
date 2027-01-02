@@ -4,3 +4,4 @@ pandas
 numpy
 scikit-learn
 langchain-ollama
+langchain-text-splitters
