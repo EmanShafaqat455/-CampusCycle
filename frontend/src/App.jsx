@@ -60,22 +60,22 @@ const [heatmap, setHeatmap] = useState({
 
 
   useEffect(() => {
-    fetch('https://campuscycle-production-95bfda62.up.railway.app/analytics')
+    fetch('https://campuscycle-production-5bc4d877.up.railway.app/analytics')
       .then(res => res.json())
       .then(data => setAnalytics(data))
       .catch(error => console.log(error))
 
-    fetch('https://campuscycle-production-95bfda62.up.railway.app/eda')
+    fetch('https://campuscycle-production-5bc4d877.up.railway.app/eda')
       .then(res => res.json())
       .then(data => setEda(data))
       .catch(error => console.log(error))
 
-    fetch('https://campuscycle-production-95bfda62.up.railway.app/records')
+    fetch('https://campuscycle-production-5bc4d877.up.railway.app/records')
       .then(res => res.json())
       .then(data => setRecords(data))
       .catch(error => console.log(error))
     
-    fetch('https://campuscycle-production-95bfda62.up.railway.app/heatmap')
+    fetch('https://campuscycle-production-5bc4d877.up.railway.app/heatmap')
        .then(res => res.json())
     .then(data => setHeatmap(data))
   .catch(error => console.log(error))
@@ -91,7 +91,7 @@ const applyFilters = () => {
     }
   })
 
-  fetch(`https://campuscycle-production-95bfda62.up.railway.app/filtered-eda?${params}`)
+  fetch(`https://campuscycle-production-5bc4d877.up.railway.app/filtered-eda?${params}`)
     .then(res => res.json())
     .then(data => {
       if (data.message) {
@@ -115,7 +115,7 @@ const applyFilters = () => {
 
 
 const predictBike = () => {
-  fetch('https://campuscycle-production-95bfda62.up.railway.app/predict', {
+  fetch('https://campuscycle-production-5bc4d877.up.railway.app/predict', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
@@ -135,7 +135,7 @@ const askAssistant = () => {
   setChatLoading(true)
   setAnswer('')
 
-  fetch('https://campuscycle-production-95bfda62.up.railway.app/chat', {
+  fetch('https://campuscycle-production-5bc4d877.up.railway.app/chat', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
